@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SumonLab — Independent reviews, comparisons, and practical buying guides for smart devices, wearables, and everyday tech." />
+  <title>SumonLab — Smart Devices & Gadget Reviews</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #f8fafc;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: #1e293b;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Disclosure Bar */
+    .disclosure-bar {
+      background: var(--primary);
+      color: var(--bg);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 7px 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      background: var(--accent-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.65rem;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 480px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .hero-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .hero-card h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Controls & Ad Space */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 36px 0 24px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .ad-box {
+      border: 1px dashed var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      font-size: 0.85rem;
+      margin: 28px 0;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .post-visual {
+      height: 170px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .post-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .cat-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      font-size: 0.73rem;
+    }
+
+    .post-card h2 {
+      font-size: 1.22rem;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .post-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .post-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Info Sections */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .info-panel h3 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .info-panel p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.7);
+      z-index: 200;
+      padding: 32px 16px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: var(--accent-soft);
+      color: var(--text);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .article-content h2 {
+      font-size: 1.7rem;
+      line-height: 1.25;
+      margin: 10px 0 12px;
+    }
+
+    .article-content p {
+      margin-bottom: 14px;
+      color: var(--muted);
+    }
+
+    .verdict-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 22px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.05rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="disclosure-bar">
+    SumonLab may earn a commission from qualifying purchases through affiliate links at no extra cost to you.
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">Sumon<span>Lab</span></a>
+      <nav class="nav-links">
+        <a href="#feed">Reviews & Guides</a>
+        <a href="#about">About</a>
+        <a href="#methodology">Testing Standards</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <button type="button" class="theme-btn" id="themeToggle">Dark Mode</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Independent Tech & Gadget Lab</span>
+        <h1>Practical reviews and buying guides for smart devices.</h1>
+        <p>We test everyday wearables, smartphones, and productivity gear to help you choose reliable tech without wasting money on hype.</p>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search smartwatches, battery guides, phones..." />
+      </div>
+      <div class="hero-card">
+        <h3>What SumonLab Focuses On</h3>
+        <ul>
+          <li>• Real-world battery & daily usability tests</li>
+          <li>• Clear pros, cons, and value-for-money verdicts</li>
+          <li>• Actionable setup & longevity guides</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="feed">
+    <div class="ad-box">
+      Advertisement Slot — Responsive Display Unit (Google AdSense Ready)
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-cat="all">All Posts</button>
+        <button type="button" class="tab-btn" data-cat="wearables">Smartwatches & Wearables</button>
+        <button type="button" class="tab-btn" data-cat="smartphones">Smartphones</button>
+        <button type="button" class="tab-btn" data-cat="guides">Tech Guides</button>
+      </div>
+    </div>
+
+    <div class="grid" id="postsGrid"></div>
+
+    <section class="info-grid" id="about">
+      <div class="info-panel">
+        <h3>About SumonLab</h3>
+        <p>Founded by Sumon Ahammad, SumonLab publishes structured reviews, feature breakdowns, and practical guides on smart devices and everyday electronics for a global audience.</p>
+      </div>
+      <div class="info-panel" id="methodology">
+        <h3>Editorial & Testing Standards</h3>
+        <p>Every guide and review prioritizes clarity, honest trade-offs, battery performance, and long-term value rather than paid promotional claims.</p>
+      </div>
+      <div class="info-panel" id="privacy">
+        <h3>Privacy & Ad Disclosure</h3>
+        <p>This site uses standard analytics and may display third-party advertising (such as Google AdSense) and affiliate links in accordance with international privacy standards.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>SumonLab</strong>. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#feed">Articles</a>
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="postModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+      <div class="article-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const posts = [
+      {
+        id: 1,
+        category: "wearables",
+        categoryLabel: "Wearables",
+        icon: "⌚",
+        readTime: "5 min read",
+        date: "Dec 2, 2026",
+        title: "How to Choose a Reliable Budget Smartwatch Without Regrets",
+        excerpt: "Look past flashy straps and check display brightness, sensor consistency, and real-world battery endurance before buying.",
+        body: `
+          <p>Budget smartwatches have improved dramatically, yet many models still cut corners where daily usability matters most—especially screen visibility outdoors and accurate step/heart-rate tracking.</p>
+          <p><strong>1. Outdoor Legibility:</strong> Aim for a bright panel (ideally 500+ nits) so notifications and workout stats stay readable in direct sunlight.</p>
+          <p><strong>2. Realistic Battery Life:</strong> Always check battery claims with notifications enabled. A watch rated for 14 days on paper often lasts 5–7 days in everyday use.</p>
+          <p><strong>3. Companion App Stability:</strong> A watch is only as good as its phone app. Check whether background sync stays reliable without constant manual reconnections.</p>
+        `,
+        verdictTitle: "SumonLab Buying Tip",
+        verdictText: "Prioritize battery endurance, water resistance, and app reliability over dozens of rarely used watch faces.",
+        ctaLabel: "Compare Recommended Smartwatches",
+        ctaUrl: "#"
+      },
+      {
+        id: 2,
+        category: "guides",
+        categoryLabel: "Tech Guides",
+        icon: "🔋",
+        readTime: "4 min read",
+        date: "Nov 29, 2026",
+        title: "7 Proven Habits to Extend Lithium-Ion Smartphone Battery Health",
+        excerpt: "Heat and extreme charge cycles degrade battery capacity faster than daily screen time. Follow these practical habits.",
+        body: `
+          <p>Lithium-ion batteries naturally age over time, but high temperatures and frequent deep discharges speed up capacity loss.</p>
+          <p><strong>Keep Heat Low:</strong> Avoid gaming or heavy video recording while plugged into a fast charger. Excess heat is the biggest enemy of battery longevity.</p>
+          <p><strong>Avoid Constant 0%–100% Swings:</strong> Top up your phone during the day when convenient rather than letting it drain completely every night.</p>
+          <p><strong>Use Certified Chargers:</strong> Reliable chargers regulate voltage and thermal output safely across long charging sessions.</p>
+        `,
+        verdictTitle: "SumonLab Longevity Takeaway",
+        verdictText: "Keeping your device cool during charging and using quality power accessories delivers the biggest long-term payoff.",
+        ctaLabel: "View Trusted Charging Gear",
+        ctaUrl: "#"
+      },
+      {
+        id: 3,
+        category: "smartphones",
+        categoryLabel: "Smartphones",
+        icon: "📱",
+        readTime: "6 min read",
+        date: "Nov 25, 2026",
+        title: "Mid-Range Smartphone Checklist: Specs That Actually Matter in 2026",
+        excerpt: "Skip spec-sheet marketing traps and focus on sustained performance, camera consistency, and software support.",
+        body: `
+          <p>The mid-range smartphone tier offers the best balance between cost and capability—provided you focus on balanced fundamentals rather than a single headline number.</p>
+          <p><strong>Sustained Performance & RAM:</strong> Look for smooth multitasking and consistent performance under load, paired with sufficient storage speed so the phone stays snappy after a year.</p>
+          <p><strong>Update Commitment:</strong> Longer OS and security patch support protects your investment and keeps banking and daily apps secure.</p>
+        `,
+        verdictTitle: "SumonLab Verdict",
+        verdictText: "A balanced mid-range phone with strong update support beats a spec-heavy device with poor software maintenance.",
+        ctaLabel: "Explore Mid-Range Picks",
+        ctaUrl: "#"
+      }
+    ];
+
+    const postsGrid = document.getElementById("postsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const modal = document.getElementById("postModal");
+    const modalContent = document.getElementById("modalContent");
+    const closeModal = document.getElementById("closeModal");
+    const themeToggle = document.getElementById("themeToggle");
+
+    let activeCategory = "all";
+
+    function openPostById(rawId = "") {
+      const numericId = Number(rawId);
+      const post = posts.find((p) => p.id === numericId);
+      if (!post) return;
+
+      modalContent.innerHTML = `
+        <span class="cat-tag">${post.categoryLabel}</span>
+        <h2>${post.title}</h2>
+        <p style="font-size:0.85rem;margin-bottom:20px;">Published ${post.date} • ${post.readTime} • By SumonLab</p>
+        ${post.body}
+        <div class="ad-box">In-Article Display Ad Slot</div>
+        <div class="verdict-box">
+          <strong>${post.verdictTitle}</strong>
+          <p style="margin:8px 0 12px;">${post.verdictText}</p>
+          <a href="${post.ctaUrl}" class="btn-primary" target="_blank" rel="nofollow sponsored">${post.ctaLabel} →</a>
+        </div>
+      `;
+      modal.style.display = "block";
+    }
+
+    function renderPosts() {
+      const q = searchInput.value.trim().toLowerCase();
+      postsGrid.innerHTML = "";
+
+      const list = posts.filter((post) => {
+        const catMatch = activeCategory === "all" || post.category === activeCategory;
+        const textMatch =
+          post.title.toLowerCase().includes(q) ||
+          post.excerpt.toLowerCase().includes(q) ||
+          post.categoryLabel.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      if (!list.length) {
+        postsGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;">No matching articles found.</p>`;
+        return;
+      }
+
+      list.forEach((post) => {
+        const el = document.createElement("article");
+        el.className = "post-card";
+        el.innerHTML = `
+          <div class="post-visual">${post.icon}</div>
+          <div class="post-body">
+            <div class="post-meta-top">
+              <span class="cat-tag">${post.categoryLabel}</span>
+              <span>${post.readTime}</span>
+            </div>
+            <h2>${post.title}</h2>
+            <p>${post.excerpt}</p>
+            <div class="post-footer">
+              <span>${post.date}</span>
+              <button type="button" class="btn-primary read-post-btn" data-post-id="${post.id}">Read Article</button>
+            </div>
+          </div>
+        `;
+        const readBtn = el.querySelector(".read-post-btn");
+        if (readBtn) {
+          readBtn.addEventListener("click", () => {
+            openPostById(readBtn.getAttribute("data-post-id"));
+          });
+        }
+        postsGrid.appendChild(el);
+      });
+    }
+
+    closeModal.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat || "all";
+        renderPosts();
+      });
+    });
+
+    searchInput.addEventListener("input", renderPosts);
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggle.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
+    });
+
+    renderPosts();
+  </script>
+</body>
+</html>
